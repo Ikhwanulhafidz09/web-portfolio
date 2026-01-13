@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Gerold</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="#" class="logo">
+        <span>H</span>afidz</a>
+    
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="btn-hire-mobile">Hire Me!</a></li> 
+    </ul>
+
+    <div class="nav-right">
+        <div class="social-nav">
+            <a href="https://www.facebook.com/ikhwnl.hfdz/" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.linkedin.com/in/ikhwanul-hafidz-066a6028b/" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/ikhwanulhafidz._/" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://github.com/Ikhwanulhafidz09" class="social-btn"><i class="fab fa-github"></i></a>
+        </div>
+
+        <a href="#contact" class="btn-hire-desktop">Hire Me! ↗</a>
+        
+        <div class="hamburger" id="hamburger-btn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+    <section class="hero bg-purple">
+        <div class="hero-content">
+            <h3 class="greeting">👋 Hi There, I am Hafidz</h3>
+            <h1 class="main-title">
+                Bridging Design<br>
+                <span class="gradient-text">& Development</span>
+            </h1>
+            <p class="description">
+                Hi, I'm Hafidz. An Information Systems student passionate about creating intuitive User Interfaces and bringing them to life with Code. I combine aesthetic sensitivity with technical logic using Figma, Flutter, and Web Technologies.
+            </p>
+            
+            <div class="action-buttons">
+                <a href="assets/cv.pdf" download class="btn-outline">Download CV ↓</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+
+            <h2 class="floating-text text-ui">UI</h2>
+            <h2 class="floating-text text-ux">UX</h2>
+
+            <div class="image-wrapper">
+                <img src="assets/img/me-image.png" alt="Profile">
+            </div>
+            <div class="glow-bg"></div>
+        </div>
+    </section>
+    <section class="stats-section bg-purple">
+    <div class="stat-item">
+        <h2 class="stat-number">2+</h2>
+        <p class="stat-desc">Years of <br> Experience</p>
+    </div>
+
+    <div class="stat-item">
+        <h2 class="stat-number">5+</h2>
+        <p class="stat-desc">Projects <br> Completed</p>
+    </div>
+
+    <div class="stat-item">
+        <h2 class="stat-number">A+</h2>
+        <p class="stat-desc">Grade <br> Projects</p>
+    </div>
+</section>
+
+<section class="services-section bg-black" id="services">
+    <div class="container-services">
+        <div class="services-header">
+            <h2 class="section-title">My Quality Services</h2>
+            <p class="section-desc">
+                We put your ideas and thus your wishes in the form of a unique web project that inspires you and your customers.
+            </p>
+        </div>
+
+        <div class="services-list">
+            
+            <div class="service-item">
+                <span class="service-num">01</span>
+                <div class="service-content">
+                    <h3>Web Development</h3>
+                    <p>Building fast, responsive, and secure websites tailored to your needs.</p>
+                </div>
+                <div class="service-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <span class="service-num">02</span>
+                <div class="service-content">
+                    <h3>UI/UX Design</h3>
+                    <p>Designing intuitive interfaces and engaging user experiences.</p>
+                </div>
+                <div class="service-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <span class="service-num">03</span>
+                <div class="service-content">
+                    <h3>Visual Design</h3>
+                    <p>Graphic Design & Visual Branding Portfolio.</p>
+                </div>
+                <div class="service-arrow">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="works-section bg-purple" id="works">
+    <div class="container-works">
+        
+        <div class="works-header">
+            <h2 class="section-title">My Recent Works</h2>
+            
+            <div class="works-tabs">
+                <button class="tab-btn active" data-filter="all">All</button>
+                <button class="tab-btn" data-filter="app">UI/UX</button>
+                <button class="tab-btn" data-filter="web">Websites</button>
+                <button class="tab-btn" data-filter="visdes">Visual Design</button>
+            </div>
+        </div>
+
+        <div class="works-grid">
+
+            <div class="work-card" data-category="app">
+                <div class="work-img">
+                    <img src="assets/img/jago-teknik.png" alt="Project 1">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Jago Teknik Learning Platform</h3>
+                    <p>UI/UX Design</p>
+                </div>
+            </div>
+
+            <div class="work-card" data-category="app">
+                <div class="work-img">
+                    <img src="assets/img/myits-sarprass.png" alt="Project 2">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>myITS Sarprass App</h3>
+                    <p>UI/UX & Mobile Development</p>
+                </div>
+            </div>
+
+            <div class="work-card" data-category="web">
+                <div class="work-img">
+                    <img src="assets/img/ortus.png" alt="Project 3">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Ortuseight Website Remake</h3>
+                    <p>E-Commerce Web Development</p>
+                </div>
+            </div>
+
+            <div class="work-card" data-category="web">
+                <div class="work-img">
+                    <img src="assets/img/pppl.png" alt="Project 4">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Web Based Application</h3>
+                    <p>Academic Administration System</p>
+                </div>
+            </div>
+            
+            <div class="work-card" data-category="visdes">
+                <div class="work-img">
+                    <img src="assets/img/visdes.png" alt="Project 4">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Visual Design</h3>
+                    <p>Graphic Design & Visual Branding Portfolio</p>
+                </div>
+            </div>
+
+            <div class="work-card" data-category="visdes">
+                <div class="work-img">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?fit=crop&w=800&q=80" alt="Project 4">
+                    <div class="work-overlay">
+                        <a href="#" class="work-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="work-info">
+                    <h3>Motion Graphics</h3>
+                    <p>Motion Design & Animation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+</section>
+<section class="resume-section bg-black" id="resume">
+  <div class="main-container">
+    
+    <div class="resume-wrapper">
+      
+      <div class="resume-column">
+        <h2 class="column-title">
+          <span class="icon">🏆</span> My Experience
+        </h2>
+
+        <div class="resume-card">
+          <span class="date">2025 - Present</span>
+          <h3>Creative Expert Staff</h3>
+          <p class="institution">Information System Expo! (ISE!) 2025</p>
+          <p class="description">Leading the creative documentation team and managing visual production workflows for university-scale events.</p>
+        </div>
+
+        <div class="resume-card">
+          <span class="date">Aug 2024 - Nov 2024</span>
+          <h3>Creative Staff & Motion Designer</h3>
+          <p class="institution">TDC Summit Fest 2024</p>
+          <p class="description">Designed event visuals and produced motion graphics (video bumpers) for main stage displays.</p>
+        </div>
+
+        <div class="resume-card">
+          <span class="date">Feb 2023 - Dec 2023</span>
+          <h3>Internal Affairs Staff</h3>
+          <p class="institution">Himpunan Mahasiswa Sistem Informasi ITS</p>
+          <p class="description">Managed internal communications and information distribution for the organization members.</p>
+        </div>
+      </div>
+
+      <div class="resume-column">
+        <h2 class="section-title">
+          <span class="icon">🎓</span> My Education
+        </h2>
+
+        <div class="resume-card">
+          <span class="date">2023 - Present</span>
+          <h3>Bachelor of Information Systems</h3>
+          <p class="institution">Institut Teknologi Sepuluh Nopember (ITS)</p>
+          <p class="description">Focusing on UI/UX Design, Software Development, and Enterprise Systems.</p>
+        </div>
+
+        <div class="resume-card">
+          <span class="date">2020 - 2023</span>
+          <h3>High School Diploma</h3>
+          <p class="institution">SMA N 1 Wonosari Klaten</p>
+          <p class="description">Majoring in Science (MIPA). Active in Photography & Videography extracurriculars.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="skills-section bg-purple" id="skills">
+  <div class="container">
+    
+    <div class="section-header">
+      <h2 class="section-title">My Skills</h2>
+      <p class="section-subtitle">Combining technical expertise with creative tools to bring digital ideas to life.</p>
+    </div>
+
+    <div class="skills-grid">
+      
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/figma.png" alt="Figma">
+        </div>
+        <div class="percentage">95%</div>
+        <h3 class="skill-name">Figma</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/Canva.png" alt="Canva">
+        </div>
+        <div class="percentage">90%</div>
+        <h3 class="skill-name">Canva</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/photoshop.png" alt="Photoshop">
+        </div>
+        <div class="percentage">85%</div>
+        <h3 class="skill-name">Photoshop</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/premiere-pro.png" alt="Premiere Pro">
+        </div>
+        <div class="percentage">90%</div>
+        <h3 class="skill-name">Premiere Pro</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/capcut.png" alt="CapCut">
+        </div>
+        <div class="percentage">90%</div>
+        <h3 class="skill-name">CapCut</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/AM.png" alt="Alight Motion">
+        </div>
+        <div class="percentage">90%</div>
+        <h3 class="skill-name">Alight Motion</h3>
+      </div>
+
+      <div class="skill-card">
+        <div class="icon-box">
+          <img src="assets/img/javascript.png" alt="JavaScript">
+        </div>
+        <div class="percentage">85%</div>
+        <h3 class="skill-name">JavaScript</h3>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="contact-section bg-black" id="contact">
+  <div class="container">
+    
+    <div class="contact-wrapper">
+      
+      <div class="contact-form-box">
+        <h2 class="form-title">Let’s work together!</h2>
+        <p class="form-desc">I design and code beautifully simple things and I love what I do. Just simple like that!</p>
+
+        <form id="contactForm" class="custom-form">
+          <div class="form-grid">
+            
+            <div class="input-group">
+              <input type="text" id="firstName" placeholder="First name" class="form-input">
+              <span class="error-msg">Please fill out this field.</span>
+            </div>
+
+            <div class="input-group">
+              <input type="text" id="lastName" placeholder="Last name" class="form-input">
+              <span class="error-msg">Please fill out this field.</span>
+            </div>
+
+            <div class="input-group">
+              <input type="email" id="email" placeholder="Email address" class="form-input">
+              <span class="error-msg">Please fill out this field.</span>
+            </div>
+
+            <div class="input-group">
+              <input type="tel" id="phone" placeholder="Phone number" class="form-input">
+              <span class="error-msg">Please fill out this field.</span>
+            </div>
+
+          </div>
+
+          <div class="input-group full-width">
+            <div class="select-wrapper">
+              <select id="service" class="form-input">
+                <option value="" disabled selected>— Please choose an option —</option>
+                <option value="ui-ux">UI/UX Design</option>
+                <option value="web-dev">Website Development</option>
+                <option value="visual">Visual Design</option>
+              </select>
+            </div>
+            <span class="error-msg">Please select a service.</span>
+          </div>
+
+          <div class="input-group full-width">
+            <textarea id="message" rows="5" placeholder="Message" class="form-input"></textarea>
+            <span class="error-msg">Please fill out this field.</span>
+          </div>
+
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+
+      <div class="contact-info-box">
+        
+        <a href="https://wa.me/6289644406545" target="_blank" class="info-item">
+          <div class="icon-circle">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div class="info-text">
+            <span class="label">Phone</span>
+            <h4 class="value">+62 896 4440 6545</h4>
+          </div>
+        </a>
+
+        <div class="info-item non-clickable">
+          <div class="icon-circle">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div class="info-text">
+            <span class="label">Email</span>
+            <h4 class="value">ikhwanulhafidz1@gmail.com</h4>
+          </div>
+        </div>
+
+        <a href="https://maps.app.goo.gl/VAE6SEZHUBjcFndC8" target="_blank" class="info-item">
+          <div class="icon-circle">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="info-text">
+            <span class="label">Address</span>
+            <h4 class="value">99 Raya Solo - Yogyakarta Road, <br> Central Java 57471, Klaten</h4>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer-section bg-black">
+  <div class="container">
+    <div class="footer-content">
+      
+      <a href="#" class="footer-logo">
+        <span>H</span>afidz
+      </a>
+
+      <ul class="footer-links">
+        <li><a href="#services">Services.</a></li>
+        <li><a href="#works">Works.</a></li> <li><a href="#resume">Resume.</a></li>
+        <li><a href="#skills">Skills.</a></li>
+        <li><a href="#contact">Contact.</a></li>
+      </ul>
+
+      <p class="copyright-text">
+        © 2025 All Rights Reserved by <span class="brand-highlight">Hafidz</span>
+      </p>
+
+    </div>
+  </div>
+</footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            // Toggle class 'active' pada tombol dan menu
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fitur Tambahan: Tutup menu saat salah satu link diklik
+        document.querySelectorAll('.nav-links li a').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+    </script>
+
+    <script>
+    // --- LOGIKA NAVBAR SCROLL ---
+    const navbar = document.querySelector('.navbar');
+    const heroSection = document.querySelector('.hero');
+    const servicesSection = document.querySelector('#services');
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        const heroHeight = heroSection.offsetHeight;
+        const servicesTop = servicesSection.offsetTop - 100; // Muncul sedikit sebelum section
+
+        // 1. Jika masih di Hero Section -> Navbar Normal
+        if (currentScrollY < heroHeight) {
+            navbar.classList.remove('hidden');
+            navbar.classList.remove('visible');
+        } 
+        // 2. Jika scroll ke bawah melewati hero (menuju services) -> Sembunyikan
+        else if (currentScrollY > lastScrollY && currentScrollY < servicesTop) {
+            navbar.classList.add('hidden');
+        }
+        // 3. Jika scroll ke atas ATAU sudah masuk area Services -> Munculkan (Slide Down)
+        else {
+            navbar.classList.remove('hidden');
+            navbar.classList.add('visible');
+        }
+
+        lastScrollY = currentScrollY;
+    });
+
+    // ... script hamburger menu yang lama ...
+</script>
+<script>
+    // --- LOGIKA FILTER WORKS ---
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const workCards = document.querySelectorAll('.work-card');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // 1. Hapus class 'active' dari semua tombol
+            tabBtns.forEach(b => b.classList.remove('active'));
+            // 2. Tambah class 'active' ke tombol yang diklik
+            btn.classList.add('active');
+
+            const filterValue = btn.getAttribute('data-filter');
+
+            // 3. Filter Card Project
+            workCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+
+                if (filterValue === 'all' || filterValue === category) {
+                    card.style.display = 'block';
+                    // Animasi muncul pelan (Fade In)
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'scale(1)';
+                    }, 100);
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                    card.style.transform = 'scale(0.8)';
+                }
+            });
+        });
+    });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const contactForm = document.getElementById("contactForm");
+
+  contactForm.addEventListener("submit", function(e) {
+    // 1. Matikan fungsi kirim default dulu
+    e.preventDefault();
+    
+    let isValid = true; // Status awal valid
+
+    // 2. Ambil semua input yang wajib diisi
+    const requiredInputs = contactForm.querySelectorAll(".form-input");
+
+    // 3. Loop setiap input untuk cek isinya
+    requiredInputs.forEach(input => {
+      // Ambil elemen pesan error (span class="error-msg") di sebelahnya
+      // Kita cari elemen terdekat di parent .input-group lalu cari .error-msg
+      const inputGroup = input.closest(".input-group");
+      const errorMsg = inputGroup.querySelector(".error-msg");
+
+      // Cek jika kosong
+      if (input.value.trim() === "") {
+        isValid = false;
+        
+        // Tampilkan pesan error
+        errorMsg.style.display = "block";
+        
+        // Tambah border merah di input
+        input.classList.add("input-error");
+      } else {
+        // Jika sudah diisi, sembunyikan error
+        errorMsg.style.display = "none";
+        input.classList.remove("input-error");
+      }
+    });
+
+    // 4. Jika semua valid (isValid masih true)
+    if (isValid) {
+      alert("Success! Message sent to Hafidz."); // Ganti dengan logika kirim email beneran jika ada
+      contactForm.reset(); // Kosongkan form
+    }
+  });
+
+  // Opsional: Hilangkan merah saat user mulai mengetik
+  const inputs = document.querySelectorAll(".form-input");
+  inputs.forEach(input => {
+    input.addEventListener("input", function() {
+      const inputGroup = input.closest(".input-group");
+      const errorMsg = inputGroup.querySelector(".error-msg");
+      
+      if (this.value.trim() !== "") {
+        errorMsg.style.display = "none";
+        this.classList.remove("input-error");
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
+</body>
+</html>

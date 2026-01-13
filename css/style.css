@@ -1,0 +1,1199 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    --bg-color: #0f0715;        /* Hitam Background */
+    --primary-color: #8750f7;   /* Ungu Utama */
+    --secondary-color: #2a1454; /* Ungu Gelap */
+    --text-light: #e4e4e6;      /* Putih Teks */
+    --text-dim: #a0a0a0;        /* Abu-abu Teks */
+    --font-main: 'Sora', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* PENTING: Jangan taruh font-family di sini agar ikon tidak rusak */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    font-family: var(--font-main); /* Font utama dipasang di sini */
+    overflow-x: hidden;
+}
+
+/* Memastikan ikon FontAwesome menggunakan font yang benar */
+i {
+    font-family: "Font Awesome 6 Brands", "Font Awesome 6 Free", sans-serif;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* =========================================
+   2. NAVBAR & HEADER (TRANSPARENT TO SOLID)
+   ========================================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    
+    /* Posisi & Animasi Scroll */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    
+    /* --- PERUBAHAN DI SINI --- */
+    background-color: transparent; /* Awalnya Transparan */
+    transition: background-color 0.3s ease, transform 0.3s ease-in-out; /* Tambah transisi warna */
+}
+
+/* Kondisi 1: Navbar Hilang (Scroll ke Bawah) */
+.navbar.hidden {
+    transform: translateY(-100%);
+    background-color: transparent; /* Tetap transparan saat hilang */
+}
+
+/* Kondisi 2: Navbar Muncul (Scroll ke Atas) */
+.navbar.visible {
+    transform: translateY(0);
+    
+    /* --- PERUBAHAN DI SINI --- */
+    background-color: var(--bg-color); /* Baru dikasih warna saat muncul */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5); /* Efek bayangan */
+    padding: 15px 60px; /* Opsional: Sedikit mengecil biar elegan */
+}
+
+/* --- Sisa Style Tetap Sama --- */
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+}
+.logo span { color: var(--primary-color); }
+
+.nav-links {
+    display: flex;
+    flex-direction: row; 
+    gap: 40px;          
+    margin: 0;
+    padding: 0;
+}
+
+/* --- UPDATE BAGIAN INI --- */
+
+.nav-links a {
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: color 0.3s; /* Hanya transisi warna teks */
+    position: relative;     /* PENTING: Agar garis 'nempel' di teks ini */
+    display: inline-block;  /* Agar lebar garis sesuai panjang teks */
+}
+
+/* Membuat Garis Bawah (Awalnya tersembunyi) */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;          /* Ketebalan garis */
+    bottom: -5px;         /* Jarak garis di bawah teks */
+    left: 0;
+    background-color: var(--primary-color); /* Warna Ungu */
+    
+    /* LOGIKA ANIMASI UTAMA */
+    transform: scaleX(0);           /* Awalnya skala 0 (tidak terlihat) */
+    transform-origin: bottom right; /* Default: Titik tumpu di KANAN (untuk animasi keluar) */
+    transition: transform 0.3s ease-out; /* Kecepatan animasi */
+}
+
+/* Saat Kursor Diarahkan (Hover) */
+.nav-links a:hover {
+    color: var(--text-light); /* Warna teks jadi putih */
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);          /* Skala jadi 100% (Garis muncul penuh) */
+    transform-origin: bottom left; /* Titik tumpu pindah ke KIRI (untuk animasi masuk) */
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Ikon Sosial Media */
+.social-nav {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 35px;
+    height: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Border lebih halus di transparan */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-light);
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 0 10px rgba(135, 80, 247, 0.3);
+}
+
+.btn-hire-desktop {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--primary-color), #a855f7);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: transform 0.3s;
+    box-shadow: 0 0 15px rgba(135, 80, 247, 0.4);
+}
+
+.btn-hire-desktop:hover { transform: scale(1.05); }
+
+/* Mobile Hidden Elements */
+.btn-hire-mobile { display: none; }
+.hamburger { display: none; cursor: pointer; }
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    transition: all 0.3s ease-in-out;
+    background-color: var(--text-light);
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 80px;
+    min-height: 85vh;
+}
+
+.hero-content {
+    flex: 1;
+    padding-right: 50px;
+}
+
+.greeting {
+    font-size: 20px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+}
+
+.main-title {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--primary-color), #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(135, 80, 247, 0.3);
+}
+
+.description {
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Gambar Hero */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.image-wrapper {
+    position: relative;
+    z-index: 2;
+    transform: rotate(4deg);
+    transition: 0.5s;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 2px solid #333;
+}
+
+.image-wrapper:hover { transform: rotate(0deg); }
+
+.image-wrapper img {
+    width: 380px;
+    display: block;
+    filter: grayscale(80%);
+    transition: 0.5s;
+}
+
+.image-wrapper:hover img { filter: grayscale(0%); }
+
+.glow-bg {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--primary-color);
+    filter: blur(100px);
+    opacity: 0.3;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* =========================================
+   4. STATS SECTION
+   ========================================= */
+.stats-section {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 80px 60px 80px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.stat-number {
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--text-light);
+    line-height: 1;
+}
+
+.stat-desc {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   5. DEKORASI UI/UX ANIMASI
+   ========================================= */
+.floating-text {
+    position: absolute;
+    font-size: 150px;
+    font-weight: 800;
+    line-height: 1;
+    z-index: 1;
+    user-select: none;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(135, 80, 247, 0.3);
+    animation: pulseText 4s infinite ease-in-out;
+}
+
+.text-ui { top: -40px; left: -20px; }
+.text-ux { bottom: -40px; right: -20px; animation-delay: 2s; }
+
+@keyframes pulseText {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.6; }
+    100% { transform: scale(1); opacity: 0.3; }
+}
+
+/* =========================================
+   6. SERVICES SECTION
+   ========================================= */
+.services-section {
+    padding: 80px 80px;
+    background-color: var(--bg-color);
+}
+
+.container-services {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.services-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-size: 48px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-desc {
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 40px;
+    border-bottom: 1px solid #333;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    background: transparent;
+}
+
+.service-item:hover {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    border-color: transparent;
+    transform: scale(1.02);
+}
+
+.service-num {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-right: 40px;
+    transition: 0.3s;
+}
+
+.service-item:hover .service-num { color: white; }
+
+.service-content { flex: 1; }
+
+.service-content h3 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: var(--text-light);
+    transition: 0.3s;
+}
+
+.service-content p {
+    color: var(--text-dim);
+    font-size: 14px;
+    max-width: 500px;
+    transition: 0.3s;
+}
+
+.service-item:hover .service-content p { color: #e0e0e0; }
+
+.service-arrow {
+    font-size: 24px;
+    color: var(--text-light);
+    transition: transform 0.4s ease;
+    transform: rotate(45deg);
+}
+
+.service-item:hover .service-arrow {
+    transform: rotate(-45deg);
+    color: white;
+}
+
+/* =========================================
+   7. MEDIA QUERIES (RESPONSIVE HP)
+   ========================================= */
+@media (max-width: 768px) {
+    /* Navbar */
+    .navbar { padding: 20px; }
+    .btn-hire-desktop, .social-nav { display: none; }
+    .hamburger { display: block; z-index: 100; }
+
+    /* Mobile Menu */
+    .nav-links {
+        position: fixed;
+        left: -100%;
+        top: 0;
+        gap: 0;
+        flex-direction: column;
+        background-color: #1a0b2e;
+        width: 100%;
+        height: 100vh;
+        text-align: center;
+        transition: 0.3s;
+        z-index: 99;
+        padding-top: 100px;
+    }
+
+    .nav-links.active { left: 0; }
+    .nav-links li { margin: 25px 0; }
+    .nav-links a { font-size: 24px; }
+
+    .btn-hire-mobile {
+        display: inline-block;
+        background: var(--primary-color);
+        padding: 10px 30px;
+        border-radius: 50px;
+        color: white !important;
+        margin-top: 20px;
+    }
+
+    /* Animasi Hamburger */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* Hero */
+    .hero {
+        flex-direction: column-reverse;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    .hero-content { padding-right: 0; margin-top: 40px; }
+    .main-title { font-size: 36px; }
+    .description { margin: 0 auto 30px auto; }
+    .action-buttons { justify-content: center; }
+    .image-wrapper img { width: 280px; }
+
+    /* Stats */
+    .stats-section {
+        padding: 0 20px 40px 20px;
+        justify-content: flex-start;
+        gap: 40px;
+        display: grid;
+        grid-template-columns: 1fr 1fr; 
+    }
+    .stat-number { font-size: 40px; }
+
+    /* UI/UX Text */
+    .floating-text { font-size: 100px; }
+    .text-ui { top: -30px; left: 0; }
+    .text-ux { bottom: -30px; right: 0; }
+
+    /* Services */
+    .services-section { padding: 60px 20px; }
+    .service-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px;
+    }
+    .service-arrow { align-self: flex-end; }
+    .section-title { font-size: 32px; }
+    .service-content h3 { font-size: 24px; }
+}
+
+/* =========================================
+   8. BACKGROUND UTILITIES (SELANG-SELING)
+   ========================================= */
+
+/* 1. Background Hitam (Default) */
+.bg-black {
+    background-color: var(--bg-color); /* #0f0715 */
+}
+
+/* 2. Background Ungu Gelap (Alternatif) */
+.bg-purple {
+    background-color: #1a0b2e; /* Ungu yang sangat tua/gelap */
+    /* background-color: #140824; <--- Opsi lain jika ingin lebih gelap lagi */
+}
+
+/* =========================================
+   9. WORKS SECTION (RECENT PROJECTS)
+   ========================================= */
+.works-section {
+    padding: 80px 80px;
+}
+
+.container-works {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header & Tabs */
+.works-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Style Container Tab (Kapsul Hitam di tengah) */
+.works-tabs {
+    display: inline-flex;
+    background-color: #050208; /* Lebih hitam dari bg */
+    padding: 8px;
+    border-radius: 50px;
+    margin-top: 30px;
+    gap: 5px;
+    border: 1px solid #333;
+}
+
+.tab-btn {
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.tab-btn:hover {
+    color: white;
+}
+
+/* Tab yang sedang Aktif (Warna Ungu Gradient) */
+.tab-btn.active {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: white;
+}
+
+/* --- GRID SYSTEM --- */
+.works-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 Kolom */
+    gap: 40px;
+}
+
+/* Card Project */
+.work-card {
+    background-color: #1a0b2e; /* Card warna Ungu Gelap */
+    border-radius: 20px;
+    overflow: hidden; /* Agar gambar tidak keluar radius */
+    padding: 20px;
+    transition: transform 0.4s ease;
+    border: 1px solid transparent;
+}
+
+.work-card:hover {
+    transform: translateY(-10px); /* Efek naik saat hover */
+    border-color: var(--primary-color);
+}
+
+/* Bagian Gambar */
+.work-img {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 300px;
+}
+
+.work-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.work-card:hover .work-img img {
+    transform: scale(1.1); /* Zoom in gambar saat hover */
+}
+
+/* Overlay & Tombol Panah (Muncul saat hover) */
+.work-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(135, 80, 247, 0.6); /* Ungu Transparan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.work-card:hover .work-overlay {
+    opacity: 1;
+}
+
+.work-link {
+    width: 60px; height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--primary-color);
+    font-size: 24px;
+    transform: scale(0);
+    transition: 0.3s;
+}
+
+.work-card:hover .work-link {
+    transform: scale(1); /* Tombol membesar muncul */
+}
+
+/* Bagian Teks Bawah */
+.work-info {
+    padding-top: 20px;
+}
+
+.work-info h3 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.work-info p {
+    color: var(--text-dim);
+    font-size: 14px;
+}
+
+/* --- RESPONSIVE HP --- */
+@media (max-width: 768px) {
+    .works-section { padding: 60px 20px; }
+    
+    .works-grid {
+        grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+    }
+
+    .works-tabs {
+        flex-wrap: wrap; /* Tab turun ke bawah jika layar sempit */
+        justify-content: center;
+        border-radius: 20px;
+    }
+}
+
+/* --- LAYOUT UTAMA --- */
+
+/* Latar belakang section */
+.resume-section {
+  padding: 80px 20px;
+  font-family: sans-serif; /* Ganti dengan font website Anda, misal 'Inter' */
+  box-sizing: border-box;
+}
+
+/* Container pembungkus agar konten di tengah */
+.main-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Wrapper Flexbox untuk membuat Kiri-Kanan */
+.resume-wrapper {
+  display: flex;
+  flex-wrap: wrap; /* Supaya turun ke bawah di layar kecil */
+  gap: 40px; /* Jarak antar kolom kiri dan kanan */
+  justify-content: space-between;
+}
+
+/* Pengaturan Kolom (Experience & Education) */
+.resume-column {
+  flex: 1; /* Membagi lebar sama rata */
+  min-width: 300px; /* Batas minimal lebar sebelum turun ke bawah */
+}
+
+/* --- TYPOGRAPHY & STYLE --- */
+
+/* Judul Kolom (My Experience / My Education) */
+.column-title {
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.column-title .icon {
+  font-size: 1.8rem;
+  /* Jika ikon emoji tidak muncul berwarna, hapus baris filter ini */
+}
+
+/* --- UPDATE STYLE KARTU RESUME --- */
+
+/* 1. Settingan Dasar Kartu */
+.resume-card {
+  background-color: #141414; /* Warna dasar abu gelap */
+  border: 1px solid #252525;
+  border-radius: 16px;
+  padding: 30px;
+  margin-bottom: 25px;
+  transition: all 0.4s ease-in-out; /* Transisi halus untuk background */
+  position: relative;
+  /* Pastikan tidak ada animasi gerak */
+  transform: none; 
+}
+
+/* 2. Saat Kursor Diarahkan (HOVER) */
+.resume-card:hover {
+  /* Background berubah jadi Gradient Ungu */
+  background: linear-gradient(135deg, #8c52ff 0%, #5e17eb 100%);
+  border-color: transparent;
+  box-shadow: 0 8px 25px rgba(140, 82, 255, 0.4);
+  /* Tetap diam, tidak naik */
+  transform: none; 
+}
+
+/* 3. Styling TAHUN / TANGGAL (.date) */
+.resume-card .date {
+  display: inline-block;
+  color: #8c52ff; /* Default: WARNA UNGU */
+  font-weight: 800; /* TAHUN JADI BOLD (Tebal) */
+  font-size: 0.9rem; /* Ukuran tetap normal (tidak diperbesar) */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  transition: color 0.3s ease; /* Transisi warna halus */
+}
+
+/* 4. Styling JUDUL / ROLE (h3) */
+.resume-card h3 {
+  color: #ffffff;
+  font-size: 1.6rem; /* JUDUL DIPERBESAR (sebelumnya 1.3rem) */
+  font-weight: 800; /* JUDUL JADI BOLD (Tebal) */
+  margin: 5px 0;
+  transition: color 0.3s ease;
+}
+
+/* 5. Styling Teks Lainnya (Institusi & Deskripsi) */
+.resume-card .institution {
+  color: #a0a0a0;
+  font-size: 1rem;
+  margin-bottom: 15px;
+  font-style: italic;
+  transition: color 0.3s ease;
+}
+
+.resume-card .description {
+  color: #cccccc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* --- LOGIKA PERUBAHAN WARNA SAAT HOVER --- */
+
+/* Saat hover, ubah TAHUN menjadi PUTIH */
+.resume-card:hover .date {
+  color: #ffffff !important;
+}
+
+/* Saat hover, pastikan elemen lain juga tetap PUTIH/TERANG */
+.resume-card:hover h3,
+.resume-card:hover .institution,
+.resume-card:hover .description {
+  color: #ffffff !important;
+}
+
+/* --- STYLE SECTION SKILLS --- */
+.skills-section { /* Hitam Pekat */
+  padding: 80px 20px;
+  text-align: center;
+  font-family: sans-serif; /* Sesuaikan font web Anda */
+}
+
+.section-header {
+  margin-bottom: 50px;
+}
+
+.section-title {
+  color: #8c52ff; /* Judul Ungu */
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #cccccc;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* --- GRID LAYOUT (Agar Rapi di HP & Laptop) --- */
+.skills-grid {
+  display: grid;
+  /* Membuat kolom otomatis menyesuaikan layar (min lebar 150px) */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- KARTU SKILL (Kondisi Diam/Monoton) --- */
+.skill-card {
+  background-color: #0f0f0f; /* Background Gelap */
+  border: 1px solid #252525; /* Border Gelap Samar */
+  border-radius: 20px; /* Sudut membulat */
+  padding: 30px 15px;
+  transition: all 0.4s ease-in-out;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kotak Pembungkus Icon */
+.icon-box {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PENGATURAN GAMBAR (LOGIC MONOTON) */
+.skill-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Membuat gambar jadi HITAM PUTIH dan agak pudar */
+  filter: grayscale(100%) opacity(0.6); 
+  transition: all 0.4s ease;
+}
+
+/* Teks Persentase */
+.percentage {
+  color: #555555; /* Abu-abu gelap saat diam */
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+/* Nama Skill */
+.skill-name {
+  color: #555555; /* Ungu (agar senada dengan tema) */
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* --- EFEK ANIMASI SAAT DI-HOVER (DISENTUH) --- */
+
+.skill-card:hover {
+  /* Background jadi Ungu Gelap */
+  background-color: #1a0b2e; 
+  /* Border jadi Ungu Terang */
+  border-color: #8c52ff; 
+  /* Efek bayangan ungu */
+  box-shadow: 0 0 25px rgba(140, 82, 255, 0.25);
+  transform: translateY(-5px); /* Naik sedikit biar interaktif */
+}
+
+.skill-card:hover img {
+  /* Gambar kembali ke WARNA ASLI */
+  filter: grayscale(0%) opacity(1);
+  /* Gambar membesar sedikit */
+  transform: scale(1.15); 
+}
+
+.skill-card:hover .percentage {
+  /* Persentase jadi PUTIH menyala */
+  color: #ffffff;
+}
+
+.skill-card:hover .skill-name {
+  /* Nama Skill jadi PUTIH atau Ungu Muda */
+  color: #d4bbff;
+}
+
+/* --- SECTION CONTACT UTAMA --- */
+.contact-section {
+  padding: 80px 20px;
+  font-family: sans-serif;
+  color: #fff;
+}
+
+.contact-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+/* --- BAGIAN KIRI: FORM BOX --- */
+.contact-form-box {
+  background-color: #1a0b2e; /* Background Form Ungu Gelap/Hitam Abu */
+  padding: 40px;
+  border-radius: 20px;
+  flex: 3; /* Lebar lebih dominan (60-70%) */
+  min-width: 350px;
+}
+
+.form-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #b388ff; /* Judul Ungu Muda */
+  margin-bottom: 10px;
+}
+
+.form-desc {
+  color: #cccccc;
+  font-size: 0.95rem;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* --- LAYOUT INPUT GRID --- */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 Kolom Sejajar */
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  margin-bottom: 20px;
+}
+
+/* --- STYLE INPUT & TEXTAREA --- */
+.form-input {
+  width: 100%;
+  background-color: #050505;
+  border: 1px solid #333;
+  padding: 15px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.form-input:focus {
+  border-color: #8c52ff; /* Border Ungu saat diketik */
+  box-shadow: 0 0 8px rgba(140, 82, 255, 0.2);
+}
+
+/* Dropdown styling */
+select.form-input {
+  cursor: pointer;
+  appearance: none; /* Hilangkan panah default browser */
+}
+
+/* Style Pesan Error (Merah) */
+.error-msg {
+  color: #ff4d4d; /* Merah terang */
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: none; /* Default sembunyi */
+  font-weight: 500;
+}
+
+/* Class tambahan saat error (Ditambahkan via JS) */
+.input-error {
+  border-color: #ff4d4d !important;
+}
+
+/* --- TOMBOL SUBMIT --- */
+.submit-btn {
+  background: linear-gradient(135deg, #8c52ff 0%, #5e17eb 100%);
+  color: #fff;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(140, 82, 255, 0.3);
+}
+
+
+/* --- BAGIAN KANAN: INFO KONTAK --- */
+.contact-info-box {
+  flex: 2; /* Lebar lebih kecil (30-40%) */
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 20px;
+}
+
+/* Item Kontak (Link & Non-Link) */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none; /* Hilangkan garis bawah link */
+  transition: all 0.3s ease;
+  padding: 10px;
+  border-radius: 12px;
+}
+
+/* Ikon Lingkaran */
+.icon-circle {
+  width: 50px;
+  height: 50px;
+  background-color: #2a1a4a; /* Ungu sangat gelap */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #8c52ff; /* Ikon Ungu */
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+/* Teks Info */
+.info-text .label {
+  display: block;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.info-text .value {
+  color: #ffffff; /* Default Putih */
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+  transition: color 0.3s ease; /* Transisi warna */
+}
+
+/* --- LOGIKA HOVER UNTUK KONTAK --- */
+
+/* Saat hover item yang bisa diklik (Phone & Address) */
+
+
+
+/* INI YANG ANDA MINTA: Tulisan berubah jadi Ungu saat hover */
+a.info-item:hover .info-text .value {
+  color: #8c52ff !important;
+}
+
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  .contact-wrapper {
+    flex-direction: column;
+  }
+  .form-grid {
+    grid-template-columns: 1fr; /* Jadi 1 kolom di HP */
+  }
+}
+
+/* --- FOOTER SECTION --- */
+.footer-section {
+  background-color: #1a0b2e;
+  padding: 60px 20px 40px; 
+  text-align: center;
+  font-family: sans-serif;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px; /* Jarak antar elemen (Logo - Menu - Copyright) */
+}
+
+/* --- 1. STYLE LOGO FOOTER --- */
+.footer-logo {
+  text-decoration: none;
+  font-size: 3.5rem; /* Ukuran Logo Besar sesuai gambar */
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  font-family: sans-serif; /* Pastikan font sama dengan navbar atas */
+}
+
+/* Mewarnai huruf 'H' dengan ungu */
+.footer-logo span {
+  color: #8c52ff; 
+}
+
+
+
+/* --- 2. STYLE MENU NAVIGASI --- */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap; /* Supaya rapi di HP */
+  gap: 40px; /* Jarak antar menu */
+  justify-content: center;
+}
+
+.footer-links li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700; /* Teks Tebal (Bold) */
+  transition: color 0.3s ease;
+}
+
+/* Efek Hover Menu */
+.footer-links li a:hover {
+  color: #8c52ff; /* Berubah Ungu saat disentuh */
+}
+
+/* --- 3. STYLE COPYRIGHT --- */
+.copyright-text {
+  color: #888888; /* Warna abu-abu pudar */
+  font-size: 0.95rem;
+  margin-top: 20px; /* Jarak ekstra dari menu */
+}
+
+/* Warna Ungu pada nama di Copyright */
+.brand-highlight {
+  color: #8c52ff;
+  font-weight: 600;
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 768px) {
+  .footer-logo {
+    font-size: 2.5rem; /* Kecilkan logo sedikit di HP */
+  }
+  
+  .footer-links {
+    gap: 20px; /* Rapatkan jarak menu di HP */
+    flex-direction: column; /* Menu jadi atas-bawah di HP biar rapi */
+  }
+}
