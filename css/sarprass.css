@@ -1,0 +1,358 @@
+/* =========================================
+   DETAIL PROJECT PAGE STYLES (JATEK)
+   ========================================= */
+
+/* Mengambil Variabel Global */
+:root {
+    /* --bg-color, --primary-color, dll diambil dari style.css utama */
+}
+
+body {
+    background-color: var(--bg-color);
+    overflow-x: hidden;
+}
+
+.project-container {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+/* =========================================
+   1. HERO LAYOUT (2 KOLOM: TEKS | VISUAL)
+   ========================================= */
+.project-hero {
+    display: grid;
+    /* Ubah jadi 2 kolom: Kiri (40%) Kanan (60%) agar gambar besar */
+    grid-template-columns: 0.8fr 1.2fr; 
+    gap: 40px;
+    align-items: center; /* Rata tengah vertikal */
+    min-height: 80vh;
+    margin-bottom: 80px;
+}
+
+/* --- KOLOM KIRI (TEKS) --- */
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.breadcrumbs {
+    color: var(--text-dim);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+.breadcrumbs a:hover { color: var(--primary-color); }
+
+.project-category {
+    color: var(--primary-color);
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.project-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.project-desc {
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 95%;
+    margin-bottom: 30px;
+}
+
+/* Stats Row */
+.project-stats-row {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 0;
+}
+
+.p-stat-item { display: flex; flex-direction: column; }
+.p-label { font-size: 12px; color: var(--text-dim); letter-spacing: 1px; margin-bottom: 5px; }
+.p-value { font-size: 18px; font-weight: 700; color: var(--text-light); }
+
+/* Buttons */
+.project-actions { display: flex; gap: 15px; }
+
+.btn-primary-glow {
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 0 20px rgba(135, 80, 247, 0.4);
+    transition: 0.3s;
+}
+.btn-primary-glow:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(135, 80, 247, 0.6); }
+
+.btn-outline-glow {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--text-light);
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-outline-glow:hover { border-color: var(--primary-color); color: var(--primary-color); }
+
+
+/* --- KOLOM KANAN (VISUAL WRAPPER) --- */
+.hero-right-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Jarak antara gambar besar dan tech stack */
+}
+
+/* 1. AREA GAMBAR BESAR */
+.hero-image-area {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    /* Memberi ruang agar glow tidak terpotong */
+}
+
+/* ORBS / SHADOWS (Latar Belakang Bergerak) */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px); /* Blur tinggi untuk efek shadow halus */
+    opacity: 0.5;
+    z-index: -1; /* Di belakang gambar */
+}
+
+/* Orb 1: Warna Ungu Utama */
+.orb-1 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary-color);
+    top: 10%;
+    left: 10%;
+    animation: floatRandom1 8s ease-in-out infinite;
+}
+
+/* Orb 2: Warna Sekunder/Biru (Agar variasi) */
+.orb-2 {
+    width: 250px;
+    height: 250px;
+    background: #5e17eb; /* Sedikit lebih gelap */
+    bottom: 10%;
+    right: 10%;
+    animation: floatRandom2 10s ease-in-out infinite;
+}
+
+/* Gambar Mockup (STATIS / TIDAK GERAK) */
+.big-mockup {
+    width: 100%;
+    max-width: 600px; /* Dibuat lebih besar */
+    height: auto;
+    z-index: 2;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); /* Shadow tajam pada gambar */
+    
+    /* --- TAMBAHAN BARU --- */
+    border-radius: 16px; /* Sudut melengkung 16px */
+}
+
+/* 2. AREA TECH STACK (HORIZONTAL) */
+.stack-list-horizontal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.stack-label {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 5px;
+    margin-left: 10px; /* Sedikit indent supaya rapi */
+}
+
+.stack-items {
+    display: flex;
+    flex-direction: row; /* Horizontal */
+    flex-wrap: wrap;     /* Turun ke bawah jika layar sempit */
+    gap: 15px;
+}
+
+/* Style Kartu Tech Stack */
+.glass-card {
+    background: rgba(42, 20, 84, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(135, 80, 247, 0.2);
+    border-radius: 16px;
+    padding: 15px 20px;
+    transition: 0.3s;
+}
+
+.stack-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1; /* Agar lebar kartu seragam mengisi ruang */
+    min-width: 160px; /* Batas minimal lebar */
+    cursor: default;
+}
+
+.stack-card:hover {
+    background: rgba(135, 80, 247, 0.2);
+    border-color: var(--primary-color);
+    transform: translateY(-5px); /* Efek hover tech stack tetap ada */
+}
+
+.stack-icon { font-size: 24px; color: var(--primary-color); }
+.stack-info h4 { font-size: 14px; color: var(--text-light); margin-bottom: 2px; }
+.stack-info span { font-size: 11px; color: var(--text-dim); }
+
+
+/* =========================================
+   ANIMASI (Keyframes)
+   ========================================= */
+
+/* Gerakan Acak Orb 1 */
+@keyframes floatRandom1 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 40px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Gerakan Acak Orb 2 (Arah beda) */
+@keyframes floatRandom2 {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(-40px, -50px) scale(1.2); }
+    66% { transform: translate(30px, 20px) scale(0.8); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+
+/* =========================================
+   STORY SECTION
+   ========================================= */
+.project-story { margin-bottom: 80px; }
+.story-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+.story-card {
+    padding: 30px; height: 100%; position: relative;
+}
+.card-icon { font-size: 2rem; color: var(--primary-color); margin-bottom: 20px; }
+.story-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-light); }
+.story-card p { color: var(--text-dim); line-height: 1.6; font-size: 0.95rem; }
+
+/* Update bagian ini */
+.story-card.highlight {
+    /* Background gradient tetap dipertahankan agar isinya agak beda dikit */
+    background: linear-gradient(135deg, rgba(135, 80, 247, 0.1), transparent);
+    
+    /* --- PERUBAHAN DISINI --- */
+    /* Sebelumnya: border-color: var(--primary-color); (Ini yang bikin border ungu tebal) */
+    /* Sekarang: Samakan dengan border kartu lain */
+    border-color: rgba(135, 80, 247, 0.1); 
+}
+
+/* =========================================
+   RESPONSIVE (HP)
+   ========================================= */
+@media (max-width: 900px) {
+    .project-hero {
+        grid-template-columns: 1fr; /* Jadi 1 Kolom */
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-left, .hero-right-visual {
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Pindahkan Gambar ke Atas Judul di HP (Opsional, jika ingin tetap judul di atas biarkan default) */
+    /* .hero-right-visual { grid-row: 1; } */
+
+    .project-title { font-size: 2.5rem; }
+    .project-stats-row { justify-content: center; }
+    .project-actions { justify-content: center; }
+
+    .stack-items {
+        justify-content: center; /* Tech stack rata tengah di HP */
+    }
+    
+    .stack-label { margin-left: 0; text-align: center; }
+
+    .story-grid { grid-template-columns: 1fr; }
+    
+    /* Sesuaikan ukuran orb di HP agar tidak terlalu besar */
+    .orb-1, .orb-2 { width: 200px; height: 200px; }
+}
+
+/* =========================================
+   TAMBAHAN UNTUK CUSTOM IMAGE ICON
+   ========================================= */
+
+/* Mengatur ukuran gambar agar sama dengan icon font lainnya.
+   Sebelumnya .stack-icon menggunakan font-size: 24px.
+*/
+.custom-icon-img {
+    width: 24px;       /* Lebar diset ke 24px */
+    height: 24px;      /* Tinggi diset ke 24px */
+    object-fit: contain; /* Agar gambar tidak gepeng jika aslinya tidak persegi */
+    display: block;    /* Menghilangkan gap kecil di bawah gambar */
+    
+    /* OPSIONAL: 
+       Jika gambarmu berwarna hitam/putih dan ingin warnanya 
+       berubah menjadi ungu mengikuti tema, uncomment baris di bawah ini.
+       (Hanya bekerja maksimal jika gambar background transparan) 
+    */
+    /* filter: drop-shadow(0 0 0 var(--primary-color)); */
+}
+
+/* Memastikan container icon tidak mengecil */
+.stack-icon {
+    flex-shrink: 0;
+    /* Tambahkan ini agar gambar benar-benar di tengah vertikal */
+    display: flex;
+    align-items: center; 
+}
+
+/* =========================================
+   TAMBAHAN: EFEK HOVER STORY CARD (BAWAH)
+   ========================================= */
+
+/* Pastikan kartu punya transisi halus */
+.story-card {
+    transition: all 0.3s ease-in-out;
+    cursor: default; /* Kursor standar karena bukan link */
+    border: 1px solid rgba(135, 80, 247, 0.1); /* Border tipis awal */
+}
+
+/* Efek saat mouse diarahkan ke kotak bawah */
+.story-card:hover {
+    background: rgba(135, 80, 247, 0.15); /* Background jadi agak ungu */
+    border-color: var(--primary-color);   /* Border jadi ungu terang */
+    transform: translateY(-10px);         /* Naik ke atas sedikit */
+    box-shadow: 0 10px 30px rgba(135, 80, 247, 0.15); /* Bayangan ungu halus */
+}
+
+/* Khusus untuk kartu "Key Challenge" yang sudah punya border */
+.story-card.highlight:hover {
+    background: linear-gradient(135deg, rgba(135, 80, 247, 0.25), transparent);
+    box-shadow: 0 10px 30px rgba(135, 80, 247, 0.2);
+}

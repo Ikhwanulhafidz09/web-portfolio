@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Project - Jago Teknik</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sarprass.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo"><span>H</span>afidz</a>
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#works">Works</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact" class="btn-hire-mobile">Hire Me!</a></li> 
+    </ul>
+    <div class="nav-right">
+        <a href="index.html#contact" class="btn-hire-desktop">Hire Me! ↗</a>
+        <div class="hamburger" id="hamburger-btn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+<main class="project-container">
+
+    <section class="project-hero">
+        
+        <div class="hero-left">
+            <div class="breadcrumbs">
+                <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Works</span>
+            </div>
+            
+            <h2 class="project-category">MOBILE APPLICATION</h2>
+            <h1 class="project-title">myITS <br> <span class="gradient-text">Sarprass App</span></h1>
+            
+            <p class="project-desc">
+                Aplikasi manajemen peminjaman fasilitas kampus berbasis Mobile. 
+                Solusi digital untuk menggantikan birokrasi kertas yang lambat, 
+                memungkinkan mahasiswa meminjam ruang kelas secara <i>real-time</i>.
+            </p>
+
+            <div class="project-stats-row">
+                <div class="p-stat-item">
+                    <span class="p-label">ROLE</span>
+                    <span class="p-value">Backend & Dev</span>
+                </div>
+                <div class="p-stat-item">
+                    <span class="p-label">TIMELINE</span>
+                    <span class="p-value">3 Months</span>
+                </div>
+                <div class="p-stat-item">
+                    <span class="p-label">YEAR</span>
+                    <span class="p-value">2025</span>
+                </div>
+            </div>
+
+            <div class="project-actions">
+                <a href="#" class="btn-primary-glow">Live Demo <i class="fa-solid fa-rocket"></i></a>
+                <a href="https://github.com/Ikhwanulhafidz09/TEKBER-KEL-8.git" target="_blank" class="btn-outline-glow">GitHub <i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-right-visual">
+            
+            <div class="hero-image-area">
+                <div class="glow-orb orb-1"></div>
+                <div class="glow-orb orb-2"></div>
+                
+                <img src="assets/img/myits-sarprass.png" alt="Mockup Project" class="big-mockup">
+            </div>
+
+            <div class="stack-list-horizontal">
+                <h3 class="stack-label">Tech Stack</h3>
+                
+                <div class="stack-items">
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon">
+                            <img src="assets/img/flutter.png" alt="flutter logo" class="custom-icon-img">
+                        </div>
+                        <div class="stack-info">
+                            <h4>Flutter</h4>
+                            <span>Framework</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="stack-info">
+                            <h4>Supabase</h4>
+                            <span>Backend</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon"><i class="fa-brands fa-figma"></i></div>
+                        <div class="stack-info">
+                            <h4>Figma</h4>
+                            <span>Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project-story">
+        <div class="story-grid">
+            <div class="glass-card story-card">
+                <div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <h3>The Problem</h3>
+                <p>Mahasiswa harus bolak-balik ke Tata Usaha hanya untuk mengecek ketersediaan ruangan. Proses manual menggunakan kertas sering menyebabkan bentrok jadwal.</p>
+            </div>
+
+            <div class="glass-card story-card">
+                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>The Solution</h3>
+                <p>Membangun sistem terintegrasi dimana mahasiswa bisa melihat jadwal kosong secara live, melakukan booking, dan mendapatkan notifikasi persetujuan.</p>
+            </div>
+
+            <div class="glass-card story-card highlight">
+                <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                <h3>Key Challenge</h3>
+                <p><strong>Concurrency Issue:</strong> Menangani request booking yang masuk bersamaan di detik yang sama.</p>
+                <div class="divider"></div>
+                <p>Saya menyelesaikannya dengan menerapkan <em>Row Level Security</em> dan database transaction di Supabase.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-section bg-black">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#" class="footer-logo"><span>H</span>afidz</a>
+        <ul class="footer-links">
+          <li><a href="index.html#services">Services.</a></li>
+          <li><a href="index.html#works">Works.</a></li> 
+          <li><a href="index.html#resume">Resume.</a></li>
+          <li><a href="index.html#skills">Skills.</a></li>
+          <li><a href="index.html#contact">Contact.</a></li>
+        </ul>
+        <p class="copyright-text">
+          © 2025 All Rights Reserved by <span class="brand-highlight">Hafidz</span>
+        </p>
+      </div>
+    </div>
+</footer>
+
+<script>
+    const navbar = document.querySelector('.navbar');
+    navbar.classList.add('visible'); 
+    
+    const hamburger = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>

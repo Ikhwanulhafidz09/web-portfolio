@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Project - Ortuseight</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/sarprass.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="logo"><span>H</span>afidz</a>
+    <ul class="nav-links" id="nav-menu">
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#works">Works</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact" class="btn-hire-mobile">Hire Me!</a></li> 
+    </ul>
+    <div class="nav-right">
+        <a href="index.html#contact" class="btn-hire-desktop">Hire Me! ↗</a>
+        <div class="hamburger" id="hamburger-btn">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </div>
+</nav>
+
+<main class="project-container">
+
+    <section class="project-hero">
+        
+        <div class="hero-left">
+            <div class="breadcrumbs">
+                <a href="index.html">Home</a> <i class="fa-solid fa-chevron-right"></i> <span>Works</span>
+            </div>
+            
+            <h2 class="project-category">WEB DEVELOPMENT</h2>
+            <h1 class="project-title">Ortuseight <br> <span class="gradient-text">Website Remake</span></h1>
+            
+            <p class="project-desc">
+                Proyek pembuatan ulang (remake) antarmuka website e-commerce Ortuseight. Fokus pada peningkatan responsivitas, modernisasi tata letak (layout), dan menciptakan alur belanja yang lebih mulus bagi pengguna dari berbagai perangkat.
+            </p>
+
+            <div class="project-stats-row">
+                <div class="p-stat-item">
+                    <span class="p-label">ROLE</span>
+                    <span class="p-value">Front-End Developer</span>
+                </div>
+                <div class="p-stat-item">
+                    <span class="p-label">TIMELINE</span>
+                    <span class="p-value">1.5 Months</span>
+                </div>
+                <div class="p-stat-item">
+                    <span class="p-label">YEAR</span>
+                    <span class="p-value">2024</span>
+                </div>
+            </div>
+
+            <div class="project-actions">
+                <a href="#" class="btn-primary-glow">Live Preview <i class="fa-solid fa-rocket"></i></a>
+                <a href="#" class="btn-outline-glow">GitHub <i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+
+        <div class="hero-right-visual">
+            
+            <div class="hero-image-area">
+                <div class="glow-orb orb-1"></div>
+                <div class="glow-orb orb-2"></div>
+                
+                <!-- Pastikan gambar ortus.png ada di folder assets/img/ -->
+                <img src="assets/img/ortus.png" alt="Mockup Ortuseight" class="big-mockup">
+            </div>
+
+            <div class="stack-list-horizontal">
+                <h3 class="stack-label">Tech Stack</h3>
+                
+                <div class="stack-items">
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon"><i class="fa-brands fa-html5" style="color: #e34f26;"></i></div>
+                        <div class="stack-info">
+                            <h4>HTML5</h4>
+                            <span>Structure</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon"><i class="fa-brands fa-css3-alt" style="color: #1572b6;"></i></div>
+                        <div class="stack-info">
+                            <h4>CSS3</h4>
+                            <span>Styling</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card stack-card">
+                        <div class="stack-icon">
+                            <!-- Menggunakan icon JS sesuai yang ada di index.html -->
+                            <img src="assets/img/javascript.png" alt="JavaScript logo" class="custom-icon-img">
+                        </div>
+                        <div class="stack-info">
+                            <h4>JavaScript</h4>
+                            <span>Interactivity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project-story">
+        <div class="story-grid">
+            <div class="glass-card story-card">
+                <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h3>The Problem</h3>
+                <p>Katalog produk pada desain web sebelumnya kurang adaptif saat dibuka melalui layar smartphone, sehingga gambar sering terpotong dan tombol <em>Add to Cart</em> sulit dijangkau oleh pengguna.</p>
+            </div>
+
+            <div class="glass-card story-card">
+                <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>The Solution</h3>
+                <p>Menerapkan pendekatan <em>Mobile-First Design</em> menggunakan CSS Flexbox dan CSS Grid. Menyusun ulang hierarki informasi produk agar spesifikasi dan harga langsung terlihat jelas.</p>
+            </div>
+
+            <div class="glass-card story-card highlight">
+                <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                <h3>Key Challenge</h3>
+                <p><strong>Performance & Asset Loading:</strong> Menampilkan banyak gambar produk sepatu berkualitas tinggi tanpa membuat website terasa berat atau lambat saat di-<em>scroll</em>.</p>
+                <div class="divider"></div>
+                <p>Tantangan ini diselesaikan dengan optimasi ukuran gambar dan interaksi JavaScript yang efisien untuk fitur <em>slider</em> produk.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer-section bg-black">
+    <div class="container">
+      <div class="footer-content">
+        <a href="index.html" class="footer-logo"><span>H</span>afidz</a>
+        <ul class="footer-links">
+          <li><a href="index.html#services">Services.</a></li>
+          <li><a href="index.html#works">Works.</a></li> 
+          <li><a href="index.html#resume">Resume.</a></li>
+          <li><a href="index.html#skills">Skills.</a></li>
+          <li><a href="index.html#contact">Contact.</a></li>
+        </ul>
+        <p class="copyright-text">
+          © 2025 All Rights Reserved by <span class="brand-highlight">Hafidz</span>
+        </p>
+      </div>
+    </div>
+</footer>
+
+<script>
+    const navbar = document.querySelector('.navbar');
+    navbar.classList.add('visible'); 
+    
+    const hamburger = document.getElementById('hamburger-btn');
+    const navMenu = document.getElementById('nav-menu');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
